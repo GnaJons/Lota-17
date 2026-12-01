@@ -35,3 +35,7 @@ Nýju myndskeiðin fyrir 6.–7. tíma voru samþykkt í forsýningu og síðan 
 - **Röð aðgerða og svigar**, 95,4 s: fallstæða nefnd við formúlurnar og fallgildi skýrt sem niðurstaða innsetningar x-gildis og reiknings.
 
 Lengdir, reikningar og dæmi halda sér. Öll myndgögn nýju MP4-skránna voru afkóðuð og 25 lykilrammar skoðaðir. Forsýningarmyndir nýju myndbandanna eru PNG úr sömu samþykktu myndböndum. Nýjustu breytanlegu frumskrárnar fylgja í myndbond/frumkodar. Hin tíu myndböndin halda sér. Eldri athugasemdir að ofan lýsa fyrri yfirferðum.
+
+## 2. tími · 1. desember 2026
+
+Fjórtánda myndskeiðið, „Frá gildistöflu að grafi“ (1:28), fylgir nýja inngangsdæminu. Dálkarnir í gildistöflunni fyrir y = x + 2 verða að punktunum (−1, 1), (0, 2) og (1, 3). Örvar sýna leiðina frá upphafspunktinum að hverjum punkti.
