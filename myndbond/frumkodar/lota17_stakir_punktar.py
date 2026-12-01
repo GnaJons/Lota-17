@@ -187,15 +187,23 @@ def kostnadarnet(zoom=True):
 
 
 def gildistafla():
-    headers = VGroup(mathi("n", 34, BLATT).move_to([2.0, 1.8, 0]),
-                     mathi("K(n)", 34, GRAENT).move_to([4.45, 1.8, 0]))
-    rule = Line([1.2, 1.42, 0], [5.7, 1.42, 0], color=UTLINA, stroke_width=1.2)
+    col_x = [0.80, 3.28, 5.82]
+    top = 1.80
+    bottom = -1.64
+    table = VGroup()
+    for label, x, color in zip(("n", "75n+1800", "K(n)"), col_x, (BLATT, BLEK, GRAENT)):
+        table.add(mathi(label, 32, color).move_to([x, top, 0]))
+    table.add(Line([0.4, 1.42, 0], [6.55, 1.42, 0], color=UTLINA, stroke_width=1.4))
+    for x in (1.50, 5.06):
+        table.add(Line([x, bottom, 0], [x, 2.10, 0], color=UTLINA, stroke_width=1.4))
     rows = []
-    for n, y in zip(range(4), [1.02, 0.25, -0.52, -1.29]):
-        rows.append(VGroup(mathi(str(n), 34, BLATT).move_to([2.0, y, 0]),
-                           mathi(str(kostnadur(n)), 34, GRAENT).move_to([4.45, y, 0])))
-    unit = texti("Kostnaður í krónum", 24, GRATT).move_to([3.45, -2.12, 0])
-    return VGroup(headers, rule, unit), rows
+    for n, y in enumerate([1.02, 0.25, -0.52, -1.29]):
+        rows.append(VGroup(
+            mathi(str(n), 33, BLATT).move_to([col_x[0], y, 0]),
+            mathi(rf"75\cdot {n}+1800", 31).move_to([col_x[1], y, 0]),
+            mathi(str(kostnadur(n)), 33, GRAENT).move_to([col_x[2], y, 0])))
+    table.add(texti("Kostnaður í krónum", 24, GRATT).move_to([3.45, -2.12, 0]))
+    return table, rows
 
 
 class StakirPunktarOgLeyfilegGildi(Scene):
@@ -274,7 +282,7 @@ class StakirPunktarOgLeyfilegGildi(Scene):
                            color=GRAENT).set_z_index(10) for n in range(4)])
         self.play(*[FadeOut(m) for m in [count_heading, count, icons, extra]],
                   FadeIn(graph), run_time=1)
-        self.skyring("Gildin í hverri línu töflunnar eru hnit eins punkts á grafinu.", ("einn punkt",))
+        self.skyring("Fyrsti og síðasti reitur hverrar raðar gefa hnit eins punkts.", ("hnit eins punkts",))
         for n in range(4):
             self.play(Indicate(rows[n], color=APPELSINUGULT, scale_factor=1.08),
                       GrowFromCenter(dots[n]), run_time=0.8)

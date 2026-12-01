@@ -10,3 +10,8 @@ math{font-family:"Cambria Math",Cambria,serif;font-size:1.06em}mfrac{padding:.12
 .storage-note{line-height:1.5}.outline-item{gap:12px}.outline-item small{flex-shrink:0}.outline-item span{flex-shrink:0}.no-script{padding:24px;font:20px Cambria,serif}
 .input-row .unit:empty{display:none}
 @media(max-width:600px){.top{min-height:78px;padding:14px 16px}.brand strong{font-size:16px}.choices{grid-template-columns:1fr}.choice{font-size:16px;padding:12px 14px}.intro{font-size:19px}.input-row{grid-template-columns:minmax(95px,1fr) 110px;max-width:350px}.input-row input{width:110px}.input-row .unit{grid-column:1/-1;font-size:16px;text-align:right;overflow-wrap:normal}.input-row label{font-size:19px}.bottom{flex-wrap:wrap}.actions{margin-left:auto;gap:10px}.hint-button{font-size:13px}.board{padding:6px}.value-table{font-size:18px}.value-table th,.value-table td{padding:10px 6px}.footnote{overflow-wrap:anywhere}}
+
+.value-table.gildistafla { max-width:26rem; }
+.value-table.gildistafla th,.value-table.gildistafla td { border:0; padding:.35em .55em; }
+.value-table.gildistafla tr > * + * { border-left:1px solid #9baea9; }
+.value-table.gildistafla thead th { border-bottom:2px solid #708780; background:transparent; }

@@ -125,7 +125,7 @@ def mathi(latex, staerd=36, litur=BLEK):
 
 
 class FraGildistofluAdGrafi(Scene):
-    """Hver dálkur gildistöflunnar gefur hnit eins punkts á línunni."""
+    """Hver röð gildistöflunnar gefur hnit eins punkts á línunni."""
 
     def caption(self, message):
         label = texti(message, 29).move_to([0, -3.23, 0])
@@ -171,34 +171,34 @@ class FraGildistofluAdGrafi(Scene):
         self.caption("Veldu tölu fyrir x. Bættu tveimur við til að finna y.")
         self.wait(4.5)
 
-        # Hver töludálkur geymir eitt x-gildi og samsvarandi y-gildi.
-        columns = [-5.12, -3.80, -2.48, -1.16]
-        row_y = [0.90, 0.12]
+        # Ein lína fyrir hvert x-gildi. Fallstæðan er fyrirsögn miðdálksins.
+        cols = [-5.32, -3.45, -1.54]
+        rows = [0.53, -0.17, -0.87]
         table = VGroup()
-        for y in [1.29, 0.51, -0.27]:
-            table.add(Line([-5.78, y, 0], [-0.50, y, 0], color=UTLINA, stroke_width=1.6))
-        for x in [-5.78, -4.46, -3.14, -1.82, -0.50]:
-            table.add(Line([x, -0.27, 0], [x, 1.29, 0], color=UTLINA, stroke_width=1.6))
-        table.add(mathi('x', 38, BLATT).move_to([columns[0], row_y[0], 0]),
-                  mathi('y', 38, GRAENT).move_to([columns[0], row_y[1], 0]))
+        for boundary in [-4.68, -2.20]:
+            table.add(Line([boundary, -1.22, 0], [boundary, 1.56, 0],
+                           color=UTLINA, stroke_width=1.65))
+        table.add(Line([-5.90, 0.88, 0], [-0.87, 0.88, 0], color=UTLINA, stroke_width=1.8))
+        for label, center, color in zip(("x", "x+2", "y"), cols, (BLATT, BLEK, GRAENT)):
+            table.add(mathi(label, 38, color).move_to([center, 1.22, 0]))
         self.play(FadeIn(table), run_time=0.8)
-        self.caption("Merktu efri röðina x og neðri röðina y.")
+        self.caption("Skráðu x vinstra megin, reikninginn í miðjuna og y hægra megin.")
         self.wait(4.2)
         origin = self.graph_point(0, 0)
         coord_labels = VGroup()
         highlights = None
-        working = None
         pair = None
         for i, x in enumerate([-1, 0, 1]):
             y = x + 2
-            col = columns[i + 1]
+            row = rows[i]
             dest = self.graph_point(x, y)
-            highlight = Rectangle(width=1.30, height=1.54, color=APPELSINUGULT,
+            highlight = Rectangle(width=5.06, height=0.65, color=APPELSINUGULT,
                                   stroke_width=2.5, fill_color=APPELSINUGULT, fill_opacity=0.09)
-            highlight.move_to([col, 0.51, 0]).set_z_index(-1)
-            xval = mathi(str(x), 39, BLATT).move_to([col, row_y[0], 0])
-            yval = mathi(str(y), 39, GRAENT).move_to([col, row_y[1], 0])
-            calc = mathi(f"y=({x})+2={y}", 42).move_to([-3.14, -1.13, 0])
+            highlight.move_to([-3.39, row, 0]).set_z_index(-1)
+            xval = mathi(str(x), 39, BLATT).move_to([cols[0], row, 0])
+            yval = mathi(str(y), 39, GRAENT).move_to([cols[2], row, 0])
+            substituted = f"({x})" if x < 0 else str(x)
+            calc = mathi(f"{substituted}+2", 38).move_to([cols[1], row, 0])
             coords = mathi(f"({x},{y})", 44, GRAENT).move_to([-3.14, -2.05, 0])
             small = mathi(f"({x},{y})", 25, BLEK)
             if x < 0:
@@ -207,16 +207,16 @@ class FraGildistofluAdGrafi(Scene):
                 small.next_to(dest, RIGHT, buff=0.17).shift(DOWN * 0.13)
             coord_labels.add(small)
             if i:
-                self.play(FadeOut(working), FadeOut(pair), FadeOut(highlights), run_time=0.55)
-            self.caption(["Veljum −1 sem fyrsta x-gildið.", "Veljum nú 0 fyrir x.", "Veljum 1 fyrir x í síðasta dálkinn."][i])
+                self.play(FadeOut(pair), FadeOut(highlights), run_time=0.55)
+            self.caption(["Veljum −1 sem fyrsta x-gildið.", "Veljum nú 0 fyrir x.", "Skrifum 1 í fyrsta reitinn í þriðju röð."][i])
             self.play(FadeIn(highlight), FadeIn(xval), run_time=0.72)
             self.wait(2.1 if i == 0 else 1.4)
             self.play(Write(calc), run_time=1.25)
             self.wait(2.0 if i == 0 else 1.3)
-            self.play(TransformFromCopy(calc[0][-1], yval), run_time=0.95)
-            self.caption(["Skrifaðu 1 beint undir −1. Dálkurinn gefur hnitin (−1, 1).",
-                          "Undir 0 skrifum við 2. Hnit punktsins eru (0, 2).",
-                          "Undir 1 skrifum við 3. Hnit punktsins eru (1, 3)."][i])
+            self.play(FadeIn(yval), run_time=0.95)
+            self.caption(["Fallgildið er 1. Fyrsta röðin gefur punktinn (−1, 1).",
+                          "Skrifaðu 2 lengst til hægri. Önnur röðin gefur punktinn (0, 2).",
+                          "Fallgildið er 3. Þriðja röðin gefur punktinn (1, 3)."][i])
             self.play(FadeIn(coords), run_time=0.60)
             self.wait(3.1 if i < 2 else 2.1)
             corner = self.graph_point(x, 0)
@@ -241,16 +241,16 @@ class FraGildistofluAdGrafi(Scene):
             self.play(FadeIn(dot, scale=1.7), run_time=0.5)
             self.wait(2.6 if i < 2 else 1.8)
             self.play(FadeOut(routes), FadeOut(start), run_time=0.55)
-            highlights, working, pair = highlight, calc, coords
+            highlights, pair = highlight, coords
 
-        self.play(FadeOut(working), FadeOut(pair), FadeOut(highlights), run_time=0.6)
+        self.play(FadeOut(pair), FadeOut(highlights), run_time=0.6)
         self.caption("Leggðu reglustiku eftir punktunum þremur og dragðu beina línu.")
         graph_line = Line(self.graph_point(-2.21, -0.21), self.graph_point(2.21, 4.21),
                           color=GRAENT, stroke_width=3.6).set_z_index(0)
         self.play(Create(graph_line), run_time=2.0)
         self.play(FadeIn(coord_labels), run_time=0.65)
         self.wait(4.0)
-        self.caption("Hver dálkur gaf einn punkt. Línan sýnir graf reglunnar y = x + 2.")
+        self.caption("Hver röð gaf einn punkt. Línan sýnir graf reglunnar y = x + 2.")
         self.wait(6.0)
 
 
